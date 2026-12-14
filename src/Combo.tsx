@@ -143,7 +143,7 @@ export const ComboPerlahan8s: React.FC = () => {
   // Kamera combo: opening lebar (seluruh jendela VS Code kelihatan) 0-1,4 dtk,
   // push-in sinematik 1,4-3,2 dtk ke crop dekat, lalu JJ zoom mematikan
   // menumpuk di atasnya tiap beat.
-  const camScale = interpolate(t, [0, 1.4, 3.2, 8], [0.6, 0.64, 1.28, 1.38], {
+  const camScale = interpolate(t, [0, 1.4, 3.2, 8], [0.52, 0.56, 1.02, 1.1], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -172,7 +172,7 @@ export const ComboPerlahan8s: React.FC = () => {
           top: '50%',
           width: 1560,
           marginLeft: -780,
-          marginTop: -470,
+          marginTop: -620,
           opacity: fadeIn,
           transform: `perspective(1700px) translate(${panX + shakeX}px, ${panY + shakeY}px) scale(${camScale * jjZoom}) rotateX(5deg) rotateY(-7deg) rotateZ(-1.6deg)`,
           fontFamily: "'DejaVu Sans Mono', 'JetBrains Mono', monospace",
@@ -213,11 +213,17 @@ export const ComboPerlahan8s: React.FC = () => {
               <span>{'⚙'}</span>
             </div>
             {/* editor */}
-            <div style={{flex: 1, padding: '38px 10px 64px 6px', fontSize: 46, fontWeight: 600, letterSpacing: 0.5}}>
+            <div style={{flex: 1, padding: '38px 10px 150px 6px', fontSize: 46, fontWeight: 600, letterSpacing: 0.5}}>
               {LINES.map((line, i) => (
                 <TypedLine key={i} line={line} idx={i} t={t} active={i === activeIdx} done={t >= line.end} />
               ))}
             </div>
+          </div>
+          {/* terminal panel */}
+          <div style={{padding: '22px 30px 30px 96px', borderTop: '2px solid rgba(51,65,85,0.7)', fontSize: 30, color: '#64748b'}}>
+            <div style={{color: '#94a3b8', letterSpacing: 3, marginBottom: 14}}>TERMINAL</div>
+            <div><span style={{color: '#34d399'}}>cermin@retak</span><span style={{color: '#475569'}}>:~/perasaan$</span> <span style={{color: '#cbd5e1'}}>npm run perlahan</span></div>
+            <div style={{color: '#f87171', marginTop: 10}}>error: hati.menjauh is not a function</div>
           </div>
           {/* status bar */}
           <div style={{display: 'flex', gap: 38, padding: '14px 30px', background: 'linear-gradient(90deg, #1d4ed8, #2563eb)', color: '#dbeafe', fontSize: 27}}>
