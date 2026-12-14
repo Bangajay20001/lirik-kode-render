@@ -155,12 +155,12 @@ export const SinematikPerlahan8s: React.FC = () => {
   });
   // pan ngikutin kursor: frasa 1 baris atas bergerak ke kanan, pull-back
   // balik tengah, frasa 2 baris bawah bergerak ke kanan lagi.
-  const panX = interpolate(t, camT, [40, -60, -260, -420, -260, -40, -120, -320, -480, -260, -60], {
+  const panX = interpolate(t, camT, [20, -20, -90, -150, -90, -10, -40, -110, -170, -90, -20], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const panY = interpolate(t, camT, [60, 10, -60, -80, -20, 50, 0, -140, -160, -80, 10], {
+  const panY = interpolate(t, camT, [40, -30, -110, -130, -60, 30, -20, -170, -190, -110, -10], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
