@@ -1,0 +1,90 @@
+name: Render lirik kode (Remotion)
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        required: true
+        default: 'RindamanPerlahan'
+      total_frames:
+        required: true
+        default: '1572'
+        type: number
+      chunks:
+        required: true
+        default: '10'
+        type: number
+      label:
+        required: true
+        default: 'rindaman-perlahan'
+permissions:
+  contents: read
+concurrency:
+  group: render-${{ inputs.label }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.calc.outputs.matrix }}
+    steps:
+      - id: calc
+        run: |
+          python3 - <<'PY'
+          import json, os, math
+          total = int("${{ inputs.total_frames }}")
+          chunks = int("${{ inputs.chunks }}")
+          per = math.ceil(total / chunks)
+          items = []
+          for i in range(chunks):
+              a = i * per
+              b = min(total - 1, a + per - 1)
+              if a > b:
+                  break
+              items.append({"i": i, "from": a, "to": b})
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix=" + json.dumps(items) + "\n")
+          print(items)
+          PY
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - name: Render chunk
+        run: |
+          npx remotion render src/index.ts "${{ inputs.composition }}" "out/chunk-${{ matrix.chunk.i }}.mp4" \
+            --frames=${{ matrix.chunk.from }}-${{ matrix.chunk.to }} \
+            --concurrency=2 --codec=h264 --crf=16 --gl=swangle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ inputs.label }}-${{ matrix.chunk.i }}
+          path: out/chunk-${{ matrix.chunk.i }}.mp4
+          retention-days: 3
+  combine:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-${{ inputs.label }}-*
+          path: chunks
+      - name: Concat
+        run: |
+          ls -R chunks
+          for d in $(ls chunks | sort -t- -k3 -n); do echo "file '$PWD/chunks/$d/$(ls chunks/$d)'" >> list.txt; done
+          cat list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy final.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-${{ inputs.label }}
+          path: final.mp4
+          retention-days: 3
