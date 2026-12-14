@@ -128,13 +128,13 @@ export const RindamanPerlahan: React.FC = () => {
   const t = frame / fps;
 
   // Kamera: lebar -> push-in sinematik pelan -> crop ekstrem, drift diagonal.
-  const scale = interpolate(t, [0, 2.2, 14, 26.2], [0.52, 0.72, 1.42, 1.62], {
+  const scale = interpolate(t, [0, 2.2, 14, 26.2], [0.66, 0.85, 1.45, 1.62], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
   const panX = interpolate(t, [0, 26.2], [30, -90], {extrapolateRight: 'clamp'});
-  const panY = interpolate(t, [0, 8, 16, 26.2], [60, 10, -70, -150], {extrapolateRight: 'clamp'});
+  const panY = interpolate(t, [0, 8, 16, 26.2], [40, 0, -40, -90], {extrapolateRight: 'clamp'});
   const tiltZ = interpolate(t, [0, 26.2], [-3.2, -1.4], {extrapolateRight: 'clamp'});
   const fadeIn = interpolate(t, [0, 0.5], [0, 1], {extrapolateRight: 'clamp'});
 
@@ -149,7 +149,7 @@ export const RindamanPerlahan: React.FC = () => {
           top: '50%',
           width: 1480,
           marginLeft: -740,
-          marginTop: -420,
+          marginTop: -560,
           opacity: fadeIn,
           transform: `perspective(1600px) translate(${panX}px, ${panY}px) scale(${scale}) rotateX(7deg) rotateY(-9deg) rotateZ(${tiltZ}deg)`,
           fontFamily: "'DejaVu Sans Mono', 'JetBrains Mono', monospace",
