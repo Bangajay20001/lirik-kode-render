@@ -1,13 +1,16 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 
-// TES COMBO 8 DETIK: identitas kita (frame VS Code curved-OLED + JJ zoom
-// mematikan di beat) + adopsi @0xrindaman (opening lebar tab+imports lalu
-// push-in, teks glowing, highlight band baris aktif, baris lama dim+blur,
-// kode semantik + red squiggle). Lagu Perlahan DJ reff, timing frasa sama
-// dengan versi mahakarya/rindaman.
+// Sunset di Tanah Anarki (SID) reff 18s, gaya sinematik breathing zoom +
+// JJ zoom mematikan. TIMING PER KATA v2 (2026-12-15, Ajayy: ketikan+JJ
+// gak sinkron): onset kata dari Whisper medium word-timestamps, diverifikasi
+// + dikoreksi pakai envelope energi band vokal 300-3400Hz. Klip audio mulai
+// 44.8s lagu penuh; semua waktu di bawah relatif klip. Onset vokal (rel):
+// desing .32 peluru .95 tak 1.85 bertuan 2.20(hold) | hari 5.20 hari 5.85
+// yang 6.45 tak 6.80 benderang 7.10(hold) | setiap 10.20 detik 11.00
+// nyawa 11.70 ini 12.35 | kupertahankan 13.85 untukmu 15.70.
 
-type Tok = {t: string; c: string};
+type Tok = {t: string; c: string; at?: number; dur?: number};
 type Line = {
   start: number;
   end: number;
@@ -31,25 +34,33 @@ const LINES: Line[] = [
   {start: 0, end: 0.4, indent: 0, pre: true, tokens: [
     {t: 'const', c: KW}, {t: ' status', c: VAR}, {t: ' = ', c: PUN},
     {t: '"bertahan"', c: STR}, {t: ';', c: PUN}]},
-  {start: 0.2, end: 4.4, indent: 0, squiggle: 'tak_bertuan', tokens: [
-    {t: 'desing', c: FN}, {t: '(', c: PUN}, {t: 'peluru', c: VAR},
-    {t: '.', c: PUN}, {t: 'tak_bertuan', c: VAR}, {t: ');', c: PUN}]},
-  {start: 4.6, end: 9.0, indent: 0, tokens: [
-    {t: 'hari_hari', c: VAR}, {t: '.', c: PUN}, {t: 'tak_benderang', c: FN},
-    {t: '();', c: PUN}]},
-  {start: 10.1, end: 13.8, indent: 0, tokens: [
-    {t: 'setiap_detik', c: FN}, {t: '(', c: PUN}, {t: 'nyawa', c: VAR},
-    {t: '.', c: PUN}, {t: 'ini', c: VAR}, {t: ')', c: PUN}]},
-  {start: 14.0, end: 17.6, indent: 1, squiggle: 'untukmu', tokens: [
-    {t: '.kupertahankan', c: FN}, {t: '(', c: PUN}, {t: 'untukmu', c: STR},
-    {t: ');', c: PUN}]},
+  // desing(peluru.tak_bertuan); — kata landing di onset vokal
+  {start: 0.32, end: 4.4, indent: 0, squiggle: 'tak_bertuan', tokens: [
+    {t: 'desing', c: FN, at: 0.32, dur: 0.55}, {t: '(', c: PUN, at: 0.9, dur: 0.05},
+    {t: 'peluru', c: VAR, at: 0.95, dur: 0.8}, {t: '.', c: PUN, at: 1.8, dur: 0.05},
+    {t: 'tak', c: VAR, at: 1.85, dur: 0.3}, {t: '_bertuan', c: VAR, at: 2.2, dur: 0.75},
+    {t: ');', c: PUN, at: 3.05, dur: 0.1}]},
+  // hari_hari.yang.tak_benderang();
+  {start: 5.2, end: 9.3, indent: 0, tokens: [
+    {t: 'hari', c: VAR, at: 5.2, dur: 0.55}, {t: '_hari', c: VAR, at: 5.85, dur: 0.5},
+    {t: '.yang', c: VAR, at: 6.45, dur: 0.3}, {t: '.tak', c: VAR, at: 6.8, dur: 0.25},
+    {t: '_benderang', c: FN, at: 7.1, dur: 0.85}, {t: '();', c: PUN, at: 8.05, dur: 0.1}]},
+  // setiap_detik(nyawa.ini)
+  {start: 10.2, end: 13.6, indent: 0, tokens: [
+    {t: 'setiap', c: FN, at: 10.2, dur: 0.7}, {t: '_detik', c: FN, at: 11.0, dur: 0.6},
+    {t: '(', c: PUN, at: 11.65, dur: 0.05}, {t: 'nyawa', c: VAR, at: 11.7, dur: 0.55},
+    {t: '.ini', c: VAR, at: 12.35, dur: 0.55}, {t: ')', c: PUN, at: 13.0, dur: 0.08}]},
+  // .kupertahankan(untukmu);
+  {start: 13.85, end: 17.8, indent: 1, squiggle: 'untukmu', tokens: [
+    {t: '.kupertahankan', c: FN, at: 13.85, dur: 1.45}, {t: '(', c: PUN, at: 15.4, dur: 0.06},
+    {t: 'untukmu', c: STR, at: 15.7, dur: 0.8}, {t: ');', c: PUN, at: 16.6, dur: 0.1}]},
 ];
 
 const plain = (l: Line) => l.tokens.map((x) => x.t).join('');
 
 // JJ zoom mematikan: slam di frame beat, puncak +4 frame @60fps, decay cepat.
-const PHRASE = [0.25, 4.65, 10.15, 14.05]; // Tier A 1.52x
-const TIER_B = [1.7, 3.1, 6.0, 7.6, 11.5, 12.9, 15.4, 16.8]; // 1.18x
+const PHRASE = [0.32, 5.2, 10.2, 13.85]; // Tier A 1.52x di onset kata pertama frasa
+const TIER_B = [0.95, 2.2, 6.8, 7.1, 11.0, 12.35, 15.7]; // 1.18x di onset kata kunci
 const zoomEnv = (t: number, times: number[], decay: number) => {
   const atk = 4 / 60;
   let v = 0;
@@ -74,12 +85,13 @@ const hitEnv = (t: number, times: number[], decay: number) => {
 };
 
 const TypedLine: React.FC<{line: Line; idx: number; t: number; active: boolean; done: boolean}> = ({line, idx, t, active, done}) => {
-  const full = plain(line);
-  const chars = line.pre
-    ? full.length
-    : Math.max(0, Math.min(full.length, Math.floor(((t - line.start) / Math.max(0.1, line.end - line.start)) * full.length)));
   if (!line.pre && t < line.start) return <div style={{height: 74}} />;
-  let remaining = chars;
+  // ketikan per token: tiap kata muncul mulai onset vokalnya
+  const tokChars = line.tokens.map((tok) => {
+    if (line.pre || tok.at === undefined) return tok.t.length;
+    const p = (t - tok.at) / Math.max(0.05, tok.dur ?? 0.4);
+    return Math.max(0, Math.min(tok.t.length, Math.floor(p * tok.t.length + 0.001)));
+  });
   const cursorColor = '#f472b6';
   const blink = Math.floor(t * 1.6) % 2 === 0;
   return (
@@ -101,9 +113,8 @@ const TypedLine: React.FC<{line: Line; idx: number; t: number; active: boolean; 
         {idx + 1}
       </span>
       {line.tokens.map((tok, i) => {
-        if (remaining <= 0) return null;
-        const show = tok.t.slice(0, remaining);
-        remaining -= tok.t.length;
+        if (tokChars[i] <= 0) return null;
+        const show = tok.t.slice(0, tokChars[i]);
         const sq = line.squiggle && show.includes(line.squiggle);
         if (!sq) {
           return (
@@ -153,26 +164,26 @@ export const SinematikSunset18s: React.FC = () => {
   // kata yang lagi diketik ngikutin kursor, pull-back reveal mundur di akhir
   // frasa ngasih liat konteks kode, lalu punch JJ di frasa berikutnya.
   // Gerak terus-menerus, bukan opening lebar statis.
-  const camT = [0, 0.4, 2.2, 3.8, 4.5, 4.7, 6.6, 8.4, 9.6, 10.2, 12.0, 13.4, 13.9, 14.1, 15.8, 17.0, 18];
-  const camScale = interpolate(t, camT, [0.72, 0.92, 1.16, 1.2, 0.84, 0.95, 1.16, 1.2, 0.84, 0.95, 1.16, 1.2, 0.86, 0.97, 1.18, 1.14, 0.88], {
+  const camT = [0, 0.32, 2.2, 3.6, 4.6, 5.2, 7.1, 8.6, 9.7, 10.2, 12.35, 13.4, 13.85, 15.7, 16.9, 18];
+  const camScale = interpolate(t, camT, [0.78, 0.95, 1.18, 1.2, 0.84, 0.96, 1.18, 1.2, 0.84, 0.96, 1.18, 1.2, 0.92, 1.16, 1.12, 0.88], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
   // pan ngikutin kursor: frasa 1 baris atas bergerak ke kanan, pull-back
   // balik tengah, frasa 2 baris bawah bergerak ke kanan lagi.
-  const panX = interpolate(t, camT, [30, 130, 40, -90, 10, 120, 30, -80, 10, 120, 30, -70, 10, 90, 10, -80, 0], {
+  const panX = interpolate(t, camT, [30, 130, 40, -90, 10, 120, 30, -80, 10, 120, 30, -70, 90, 10, -80, 0], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const panY = interpolate(t, camT, [50, -40, -90, -100, 20, -110, -160, -170, 0, -180, -230, -240, -60, -260, -310, -320, -120], {
+  const panY = interpolate(t, camT, [50, -40, -90, -100, 20, -110, -160, -170, 0, -180, -230, -240, -260, -310, -320, -120], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
   // tilt sinematik berubah halus ngikutin napas kamera
-  const tiltY = interpolate(t, camT, [-4, -6, -9, -10, -4, -6, -9, -10, -4, -6, -9, -10, -4, -6, -10, -9, -4], {
+  const tiltY = interpolate(t, camT, [-4, -6, -9, -10, -4, -6, -9, -10, -4, -6, -9, -10, -6, -10, -9, -4], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
