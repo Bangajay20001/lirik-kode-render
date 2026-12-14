@@ -4,6 +4,7 @@ import {RindamanPerlahan} from './Rindaman';
 import {ComboPerlahan8s} from './Combo';
 import {SinematikPerlahan8s} from './Sinematik';
 import {SinematikSunset18s} from './Sunset';
+import {MahakaryaSunset18s} from './Mahakarya';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -27,6 +28,14 @@ export const RemotionRoot: React.FC = () => (
       id="SinematikPerlahan8s"
       component={SinematikPerlahan8s}
       durationInFrames={480}
+      fps={60}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="MahakaryaSunset18s"
+      component={MahakaryaSunset18s}
+      durationInFrames={1080}
       fps={60}
       width={1080}
       height={1920}
