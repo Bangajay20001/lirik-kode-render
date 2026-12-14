@@ -172,7 +172,7 @@ export const SinematikSunset18s: React.FC = () => {
   });
   // pan ngikutin kursor: frasa 1 baris atas bergerak ke kanan, pull-back
   // balik tengah, frasa 2 baris bawah bergerak ke kanan lagi.
-  const panX = interpolate(t, camT, [30, 130, 40, -90, 10, 120, 30, -80, 10, 120, 30, -70, 90, 10, -80, 0], {
+  const panX = interpolate(t, camT, [60, 200, 60, -90, 10, 190, 40, -80, 10, 190, 40, -70, 180, 20, -80, 0], {
     easing: Easing.inOut(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
