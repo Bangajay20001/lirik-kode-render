@@ -135,14 +135,46 @@ export const Mahakarya2Sunset18s: React.FC = () => {
   const shakeY = Math.cos(frame * 3.4) * hit * 12;
   const fadeIn = interpolate(t, [0, 0.4], [0, 1], {extrapolateRight: 'clamp'});
   const activeIdx = LINES.reduce((acc, l, i) => (t >= l.start && !l.pre ? i : acc), 4);
+  // Autocomplete gag NEMPEL TERUS selama ketikan (perintah Ajayy
+  // 2026-12-15: di semua lirik, bukan cuma akhir frasa). Popup tampil
+  // kontinu dari onset frasa pertama sampai akhir, tanpa jeda
+  // antarfrasa, dan posisinya mengikuti kursor ketikan.
+  // SINKRON PER KATA (Ajayy 2026-12-15: gag sama lirik gak sinkron):
+  // popup ganti persis di onset tiap kata, kata atas popup = kata yang
+  // lagi diketik/dinyanyikan saat itu juga.
   const GAGS = [
-    {from: 2.6, to: 4.9, line: 4, a: 'tak_bertuan', ar: 'Err', b: 'menujumu', br: 'Hit'},
-    {from: 7.6, to: 10.0, line: 5, a: 'tak_benderang', ar: 'Err', b: 'bersamamu', br: 'Terang'},
-    {from: 12.55, to: 13.8, line: 6, a: 'nyawa.ini', ar: 'Rapuh', b: 'nyawa.untukmu', br: 'Always'},
-    {from: 15.1, to: 17.6, line: 7, a: 'untukmu', ar: 'Err', b: 'untukku', br: 'Always'},
+    {from: 0.32, to: 0.95, line: 4, a: 'desing', ar: 'Bising', b: 'suaramu', br: 'Musik'},
+    {from: 0.95, to: 1.85, line: 4, a: 'peluru', ar: 'Err', b: 'rindu', br: 'Hit'},
+    {from: 1.85, to: 2.2, line: 4, a: 'tak', ar: 'Hilang', b: 'tetap', br: 'Ada'},
+    {from: 2.2, to: 5.2, line: 4, a: 'bertuan', ar: 'Err', b: 'menujumu', br: 'Hit'},
+    {from: 5.2, to: 5.85, line: 5, a: 'hari', ar: 'Sepi', b: 'bersamamu', br: 'Ramai'},
+    {from: 5.85, to: 6.45, line: 5, a: 'hari', ar: 'Gelap', b: 'senyummu', br: 'Terang'},
+    {from: 6.45, to: 6.8, line: 5, a: 'yang', ar: 'Jauh', b: 'dekat', br: 'Pulang'},
+    {from: 6.8, to: 7.1, line: 5, a: 'tak', ar: 'Hilang', b: 'tetap', br: 'Ada'},
+    {from: 7.1, to: 10.2, line: 5, a: 'benderang', ar: 'Err', b: 'bersamamu', br: 'Terang'},
+    {from: 10.2, to: 11.0, line: 6, a: 'setiap', ar: 'Lama', b: 'bersamamu', br: 'Cepat'},
+    {from: 11.0, to: 11.7, line: 6, a: 'detik', ar: 'Berhenti', b: 'detakmu', br: 'Jalan'},
+    {from: 11.7, to: 12.35, line: 6, a: 'nyawa', ar: 'Rapuh', b: 'nyawa.untukmu', br: 'Always'},
+    {from: 12.35, to: 13.85, line: 6, a: 'ini', ar: 'Sepi', b: 'untukmu', br: 'Always'},
+    {from: 13.85, to: 15.7, line: 7, a: 'kupertahankan', ar: 'Lelah', b: 'untukmu', br: 'Selalu'},
+    {from: 15.7, to: 17.9, line: 7, a: 'untukmu', ar: 'Err', b: 'untukku', br: 'Always'},
   ];
   const gag = GAGS.find((g) => t >= g.from && t < g.to);
   const gagIn = gag ? Math.min(1, (t - gag.from) / 0.18) : 0;
+  // Posisi kursor baris aktif: hitung karakter yang sudah diketik.
+  const gagLine = gag ? LINES[gag.line] : null;
+  const typedChars = gagLine
+    ? gagLine.tokens.reduce((sum, tok) => {
+        if (tok.at === undefined) return sum + tok.t.length;
+        const p = (t - tok.at) / Math.max(0.05, tok.dur ?? 0.4);
+        return sum + Math.max(0, Math.min(tok.t.length, Math.floor(p * tok.t.length + 0.001)));
+      }, 0)
+    : 0;
+  // x teks mulai: sidebar 88 + padding editor 8 + padding baris
+  // (34 + indent*30) + nomor baris 64 + margin 34. Lebar karakter
+  // mono font 58 ≈ 35px. Popup di-clamp biar tetap di dalam jendela.
+  const cursorX = gagLine ? 228 + gagLine.indent * 30 + typedChars * 35 : 700;
+  const gagLeft = Math.max(260, Math.min(700, cursorX - 60));
 
   return (
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, #0b1020 0%, #000000 72%)', overflow: 'hidden'}}>
@@ -184,7 +216,7 @@ export const Mahakarya2Sunset18s: React.FC = () => {
               ))}
             </div>
             {gag && (
-              <div style={{position: 'absolute', left: 700, top: 44 + gag.line * 96 + 78, width: 680, background: 'rgba(15,23,42,0.97)', border: '2px solid rgba(96,165,250,0.65)', borderRadius: 18, padding: '18px 28px', fontSize: 42, boxShadow: '0 30px 80px rgba(0,0,0,0.85)', opacity: gagIn, transform: `translateY(${(1 - gagIn) * 18}px) scale(${0.96 + gagIn * 0.04})`, transformOrigin: 'top left', zIndex: 5}}>
+              <div style={{position: 'absolute', left: gagLeft, top: 44 + gag.line * 96 + 78, width: 680, background: 'rgba(15,23,42,0.97)', border: '2px solid rgba(96,165,250,0.65)', borderRadius: 18, padding: '18px 28px', fontSize: 42, boxShadow: '0 30px 80px rgba(0,0,0,0.85)', opacity: gagIn, transform: `translateY(${(1 - gagIn) * 18}px) scale(${0.96 + gagIn * 0.04})`, transformOrigin: 'top left', zIndex: 5}}>
                 <div style={{color: '#fde68a', whiteSpace: 'pre'}}>{gag.a} <span style={{color: '#f87171'}}>{'-> ' + gag.ar}</span></div>
                 <div style={{color: '#94a3b8', marginTop: 12, whiteSpace: 'pre'}}>{gag.b} <span style={{color: '#34d399'}}>{'-> ' + gag.br}</span></div>
               </div>

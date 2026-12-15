@@ -6,6 +6,8 @@ import {SinematikPerlahan8s} from './Sinematik';
 import {SinematikSunset18s} from './Sunset';
 import {MahakaryaSunset18s} from './Mahakarya';
 import {Mahakarya2Sunset18s} from './Mahakarya2';
+import {MitsugoSunset18s} from './Mitsugo';
+import {MitsugoBagindas60s} from './Bagindas';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -45,6 +47,22 @@ export const RemotionRoot: React.FC = () => (
       id="Mahakarya2Sunset18s"
       component={Mahakarya2Sunset18s}
       durationInFrames={1080}
+      fps={60}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="MitsugoSunset18s"
+      component={MitsugoSunset18s}
+      durationInFrames={480}
+      fps={60}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="MitsugoBagindas60s"
+      component={MitsugoBagindas60s}
+      durationInFrames={3600}
       fps={60}
       width={1080}
       height={1920}
