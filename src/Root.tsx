@@ -8,6 +8,7 @@ import {MahakaryaSunset18s} from './Mahakarya';
 import {Mahakarya2Sunset18s} from './Mahakarya2';
 import {MitsugoSunset18s} from './Mitsugo';
 import {MitsugoBagindas60s} from './Bagindas';
+import {KeduaFull} from './KeduaFull';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -63,6 +64,14 @@ export const RemotionRoot: React.FC = () => (
       id="MitsugoBagindas60s"
       component={MitsugoBagindas60s}
       durationInFrames={3600}
+      fps={60}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="KeduaFull60"
+      component={KeduaFull}
+      durationInFrames={2828}
       fps={60}
       width={1080}
       height={1920}
