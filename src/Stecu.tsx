@@ -34,11 +34,16 @@ const LINES: Line[] = [
   {indent:1,squiggle:'fly',tokens:[{t:'sa',c:KW,at:28.36,dur:0.55},{t:'_mabuk',c:FN,at:29.18,dur:0.31},{t:'_ko',c:TEAL,at:29.52,dur:0.10},{t:'_pu',c:VAR,at:29.62,dur:0.13},{t:'_senyum',c:PINK,at:29.76,dur:0.29},{t:'_tiap',c:STR,at:30.08,dur:0.35},{t:'_hari',c:KW,at:30.46,dur:0.15},{t:'_sampe',c:FN,at:30.62,dur:0.42},{t:'_fly',c:PINK,at:31.08,dur:0.33},{t:'();',c:PUN,at:31.46,dur:0.30}]},
   {indent:1,squiggle:'lai',tokens:[{t:'datang',c:FN,at:31.44,dur:0.26},{t:'_dalam',c:TEAL,at:31.72,dur:0.20},{t:'_mimpi',c:VAR,at:31.94,dur:0.52},{t:'_inga',c:PINK,at:32.50,dur:0.24},{t:'_nona',c:STR,at:32.76,dur:0.29},{t:'_manis',c:KW,at:33.08,dur:0.39},{t:'_lai',c:PINK,at:33.50,dur:0.50},{t:'();',c:PUN,at:34.05,dur:0.30}]},
   {indent:1,squiggle:'aduhai',tokens:[{t:'nona',c:TEAL,at:34.04,dur:0.26},{t:'_stecu',c:VAR,at:34.32,dur:0.53},{t:'_stelan',c:PINK,at:34.90,dur:0.55},{t:'_cuek',c:STR,at:35.66,dur:0.55},{t:'_aduhai',c:PINK,at:36.30,dur:0.55},{t:'();',c:PUN,at:36.90,dur:0.30}]},
-  {indent:0,tokens:[{t:'}',c:PUN,at:37.95,dur:0.10}]},
+  {indent:1,squiggle:'begitu',tokens:[{t:'aduh',c:VAR,at:38.26,dur:0.55},{t:'_abang',c:PINK,at:38.98,dur:0.35},{t:'_bukan',c:STR,at:39.36,dur:0.48},{t:'_maksudku',c:KW,at:39.88,dur:0.55},{t:'_begitu',c:PINK,at:40.86,dur:0.55},{t:'();',c:PUN,at:41.46,dur:0.30}]},
+  {indent:1,squiggle:'mau',tokens:[{t:'masalah',c:PINK,at:42.84,dur:0.55},{t:'_stecu',c:STR,at:43.64,dur:0.55},{t:'_bukan',c:KW,at:44.26,dur:0.55},{t:'_berarti',c:FN,at:44.88,dur:0.52},{t:'_tak',c:TEAL,at:45.44,dur:0.35},{t:'_mau',c:PINK,at:45.82,dur:0.55},{t:'();',c:PUN,at:46.42,dur:0.30}]},
+  {indent:1,squiggle:'bisa',tokens:[{t:'jual',c:STR,at:47.70,dur:0.31},{t:'_mahal',c:KW,at:48.04,dur:0.35},{t:'_dikit',c:FN,at:48.42,dur:0.52},{t:'_kan',c:TEAL,at:48.98,dur:0.28},{t:'_bisa',c:PINK,at:49.28,dur:0.55},{t:'();',c:PUN,at:49.88,dur:0.30}]},
+  {indent:1,squiggle:'saja',tokens:[{t:'coba',c:KW,at:49.98,dur:0.40},{t:'_kase',c:FN,at:50.42,dur:0.28},{t:'_effortnya',c:TEAL,at:50.72,dur:0.55},{t:'_saja',c:PINK,at:51.60,dur:0.55},{t:'();',c:PUN,at:52.20,dur:0.30}]},
+  {indent:1,squiggle:'rumah',tokens:[{t:'kalo',c:FN,at:52.42,dur:0.26},{t:'_memang',c:TEAL,at:52.70,dur:0.33},{t:'_cocok',c:VAR,at:53.06,dur:0.52},{t:'_bisa',c:PINK,at:53.62,dur:0.46},{t:'_datang',c:STR,at:54.12,dur:0.55},{t:'_ke',c:KW,at:54.82,dur:0.24},{t:'_rumah',c:PINK,at:55.08,dur:0.55},{t:'_sikat',c:TEAL,at:55.79,dur:0.51},{t:'();',c:PUN,at:56.35,dur:0.30}]},
+  {indent:0,tokens:[{t:'}',c:PUN,at:56.05,dur:0.10}]},
 ];
-const BEATS:number[]=[-0.947, -0.356, 0.235, 0.826, 1.417, 2.008, 2.599, 3.19, 3.781, 4.372, 4.963, 5.554, 6.145, 6.736, 7.327, 7.918, 8.509, 9.1, 9.691, 10.282, 10.873, 11.464, 12.055, 12.646, 13.237, 13.828, 14.419, 15.01, 15.601, 16.192, 16.783, 17.374, 17.965, 18.556, 19.147, 19.738, 20.329, 20.92, 21.511, 22.102, 22.693, 23.284, 23.875, 24.466, 25.057, 25.648, 26.239, 26.83, 27.421, 28.012, 28.603, 29.194, 29.785, 30.376, 30.967, 31.558, 32.149, 32.74, 33.331, 33.922, 34.513, 35.104, 35.695, 36.286, 36.877, 37.468, 38.059];
+const BEATS:number[]=[-0.947, -0.356, 0.235, 0.826, 1.417, 2.008, 2.599, 3.19, 3.781, 4.372, 4.963, 5.554, 6.145, 6.736, 7.327, 7.918, 8.509, 9.1, 9.691, 10.282, 10.873, 11.464, 12.055, 12.646, 13.237, 13.828, 14.419, 15.01, 15.601, 16.192, 16.783, 17.374, 17.965, 18.556, 19.147, 19.738, 20.329, 20.92, 21.511, 22.102, 22.693, 23.284, 23.875, 24.466, 25.057, 25.648, 26.239, 26.83, 27.421, 28.012, 28.603, 29.194, 29.785, 30.376, 30.967, 31.558, 32.149, 32.74, 33.331, 33.922, 34.513, 35.104, 35.695, 36.286, 36.877, 37.468, 38.059, 38.65, 39.241, 39.832, 40.423, 41.014, 41.605, 42.196, 42.787, 43.378, 43.969, 44.56, 45.151, 45.742, 46.333, 46.924, 47.515, 48.106, 48.697, 49.288, 49.879, 50.47, 51.061, 51.652, 52.243, 52.834, 53.425, 54.016, 54.607, 55.198, 55.789, 56.38];
 const lineStart=(l:Line)=>l.pre?-1:(l.tokens.find(tok=>tok.at!==undefined)?.at??0);
-const ALT:Record<string,string>={"stecu":'salting',"stelan":'gaya',"cuek":'ramah',"baru":'lama',"malu":'berani',"adu":'eh',"ade":'abang',"ini":'itu',"mau":'gamau',"juga":'saja',"abang":'ade',"yang":'dan',"rayu":'cuek',"maju":'mundur',"pandang":'lirik',"pertama":'terakhir',"lia":'lupa',"nona":'abang',"langsung":'pelan',"suka":'biasa',"salting":'stecu',"abis":'mulai',"buang":'tunjuk',"muka":'senyum',"sa":'ko',"mabuk":'sadar',"ko":'sa',"pu":'pe',"senyum":'cuek',"tiap":'kadang',"hari":'malam',"sampe":'baru',"fly":'diam',"datang":'pergi',"dalam":'luar',"mimpi":'nyata',"inga":'lupa',"manis":'cuek',"lai":'sudah',"aduhai":'astaga'};
+const ALT:Record<string,string>={"stecu":'salting',"stelan":'gaya',"cuek":'ramah',"baru":'lama',"malu":'berani',"adu":'eh',"ade":'abang',"ini":'itu',"mau":'gamau',"juga":'saja',"abang":'ade',"yang":'dan',"rayu":'cuek',"maju":'mundur',"pandang":'lirik',"pertama":'terakhir',"lia":'lupa',"nona":'abang',"langsung":'pelan',"suka":'biasa',"salting":'stecu',"abis":'mulai',"buang":'tunjuk',"muka":'senyum',"sa":'ko',"mabuk":'sadar',"ko":'sa',"pu":'pe',"senyum":'cuek',"tiap":'kadang',"hari":'malam',"sampe":'baru',"fly":'diam',"datang":'pergi',"dalam":'luar',"mimpi":'nyata',"inga":'lupa',"manis":'cuek',"lai":'sudah',"aduhai":'astaga',"aduh":'eh',"bukan":'memang',"maksudku":'niatku',"begitu":'gitu',"masalah":'urusan',"berarti":'artinya',"tak":'pasti',"jual":'beli',"mahal":'murah',"dikit":'banyak',"kan":'kok',"bisa":'gabisa',"coba":'jangan',"kase":'tahan',"effortnya":'cueknya',"saja":'terus',"kalo":'nanti',"memang":'mungkin',"cocok":'gagal',"ke":'dari',"rumah":'jalan',"sikat":'gas'};
 const typedOf=(line:Line,t:number)=>line.tokens.map(tok=>{
   if(line.pre||tok.at===undefined)return tok.t.length;
   const p=(t-tok.at)/Math.max(0.05,tok.dur??0.4);
@@ -52,13 +57,16 @@ const SECTIONS=[
   {from:19.48, accent:'#22d3ee',accent2:'#a855f7',tiltY:-7,tiltZ:-2.0,rotX:7, anchorX:600,anchorY:780,heart:'rgba(34,211,238,'},
   {from:28.36, accent:'#a855f7',accent2:'#ff2e88',tiltY:-9,tiltZ:-2.6,rotX:9, anchorX:620,anchorY:800,heart:'rgba(168,85,247,'},
   {from:34.04, accent:'#ff2e88',accent2:'#facc15',tiltY:-10,tiltZ:-2.8,rotX:9, anchorX:640,anchorY:820,heart:'rgba(255,46,136,'},
+  {from:38.26, accent:'#facc15',accent2:'#22d3ee',tiltY:-8,tiltZ:-2.2,rotX:8, anchorX:600,anchorY:780,heart:'rgba(250,204,21,'},
+  {from:47.70, accent:'#22d3ee',accent2:'#ff2e88',tiltY:-10,tiltZ:-2.8,rotX:9, anchorX:640,anchorY:820,heart:'rgba(34,211,238,'},
+  {from:52.42, accent:'#ff2e88',accent2:'#a855f7',tiltY:-7,tiltZ:-2.0,rotX:7, anchorX:600,anchorY:780,heart:'rgba(255,46,136,'},
 ];
 const hexRgb=(h:string)=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const mix=(a:string,b:string,p:number)=>{const A=hexRgb(a),B=hexRgb(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*p)).join(',')})`;};
 const lerp=(a:number,b:number,p:number)=>a+(b-a)*p;
 
 export const Stecu:React.FC=()=>{
-  const frame=useCurrentFrame();const{fps}=useVideoConfig();const t=frame/fps; // Stecu preview 38.26s segmen 121.96-160.22
+  const frame=useCurrentFrame();const{fps}=useVideoConfig();const t=frame/fps; // Stecu preview v2 56.34s segmen 121.96-178.30
   const ease={easing:Easing.inOut(Easing.cubic),extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
   const LH=92, FS=58, CW=35.0;
   let activeIdx=3;
@@ -114,7 +122,7 @@ export const Stecu:React.FC=()=>{
   const jjFlash=tier==='A'?0.16*jjHit:tier==='B'?0.07*jjHit:0.02*jjHit;
   const punch=jjZoom; // JJ menggantikan punch lama, kamera sinematik tetap di baseScale
   const rgbSplit=(tier==='A'?13:tier==='B'?6:0)*jjHit;
-  const endPull=t>37.60?lerp(1,0.88,smooth(Math.min(1,(t-37.60)/0.6))):1;
+  const endPull=t>55.70?lerp(1,0.88,smooth(Math.min(1,(t-55.70)/0.6))):1;
   const scale=baseScale*breath*punch*endPull;
   const shakeX=(tier==='A'?18:tier==='B'?9:0)*jjHit*Math.sin(t*95);
   const shakeY=(tier==='A'?12:tier==='B'?6:0)*jjHit*Math.cos(t*83);
@@ -229,7 +237,7 @@ export const Stecu:React.FC=()=>{
                   const show=tok.t.slice(0,chars[j]);
                   const glow=isActive?`0 0 18px ${tok.c}, 0 0 52px ${tok.c}66, 0 0 110px ${accent}40`:'none'; // BUMBU bloom lebih tebal
                   const sq=line.squiggle&&show.includes(line.squiggle);
-                  const popWord=(tok.t.includes('stecu')||tok.t.includes('aduhai'))?0.32:(tok.t.includes('malu')||tok.t.includes('rayu')||tok.t.includes('suka')||tok.t.includes('fly'))?0.16:0;
+                  const popWord=(tok.t.includes('stecu')||tok.t.includes('aduhai')||tok.t.includes('begitu')||tok.t.includes('rumah'))?0.32:(tok.t.includes('malu')||tok.t.includes('rayu')||tok.t.includes('suka')||tok.t.includes('fly'))?0.16:0;
                   const popAt=(tok.at??0)+0.20;
                   const popScale=isActive&&popWord?1+popWord*Math.exp(-Math.pow((t-popAt)/0.17,2)):1;
                   const popStyle:React.CSSProperties={display:'inline-block',transform:`scale(${popScale.toFixed(3)})`,transformOrigin:'left center'};
@@ -317,7 +325,7 @@ export const Stecu:React.FC=()=>{
         background:'linear-gradient(90deg, transparent, rgba(255,120,190,0.06), rgba(255,210,140,0.05), transparent)',
         transform:'rotate(18deg)',filter:'blur(26px)',opacity:0.55+0.45*downPulse}}/>
       {/* 2. Confetti + sparkle: ledakan kecil di crazy (2.92), besar di apateu (6.98) */}
-      {[{tb:0.50,ox:540,oy:740,n:24,power:420},{tb:10.26,ox:560,oy:720,n:28,power:450},{tb:34.04,ox:580,oy:750,n:34,power:500}].map((burstCfg,bi)=>{
+      {[{tb:0.50,ox:540,oy:740,n:24,power:420},{tb:10.26,ox:560,oy:720,n:28,power:450},{tb:34.04,ox:580,oy:750,n:34,power:500},{tb:38.26,ox:540,oy:740,n:36,power:520},{tb:55.79,ox:580,oy:750,n:38,power:540}].map((burstCfg,bi)=>{
         const dt=t-burstCfg.tb;
         if(dt<0||dt>1.25)return null;
         const cols=['#ff2e88','#a855f7','#fbbf24','#22d3ee','#ffffff','#fb7185'];
