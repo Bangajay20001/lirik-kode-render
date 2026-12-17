@@ -166,7 +166,7 @@ export const BuildABitch:React.FC=()=>{
   const prevIdx=Math.max(0,activeIdx-1);
   const moveP=active.pre?1:Math.min(1,sinceActive/0.27);
   const moveE=whipEase(moveP);
-  const focusLineY=(prevIdx+(activeIdx-prevIdx)*moveE)*LH;
+  const winStart=Math.max(0,Math.min(activeIdx-5,LINES.length-13)); const focusLineY=((prevIdx-winStart)+(activeIdx-prevIdx)*moveE)*LH;
   const ty=anchorY-(focusLineY+98)*scale;
   const typedChars=typedOf(active,t).reduce((a,b)=>a+b,0);
   const cursorFloat=active.tokens.reduce((sum,tok)=>{
@@ -239,7 +239,7 @@ export const BuildABitch:React.FC=()=>{
         </div>
         <div style={{fontSize:25,color:'#64748b',marginBottom:34,transform:'translateZ(45px)'}}>cerminretak › src › bitch.rs › async fn build_a_bitch()</div>
         <div style={{position:'relative',fontSize:FS,fontWeight:600}}>
-          {LINES.map((line,i)=>{
+          {LINES.slice(winStart,winStart+13).map((line,wi)=>{const i=winStart+wi;
             const started=line.pre||t>=lineStart(line);
             if(!started)return <div key={i} style={{height:LH}}/>;
             const dist=Math.abs(i-activeIdx);
@@ -289,24 +289,24 @@ export const BuildABitch:React.FC=()=>{
               </div>);
           })}
           {/* flare di posisi kursor, mekar di downbeat */}
-          <div style={{position:'absolute',left:70+cursorX-190,top:activeIdx*LH-120,width:430,height:330,
+          <div style={{position:'absolute',left:70+cursorX-190,top:(activeIdx-winStart)*LH-120,width:430,height:330,
             borderRadius:'50%',pointerEvents:'none',
             background:`radial-gradient(ellipse at center, ${accent} 0%, transparent 65%)`,
             opacity:0.13+0.12*downPulse+0.10*transP,filter:'blur(16px)',
             transform:`scale(${1+0.35*downPulse})`}}/>
           {/* pantulan di bawah baris aktif, lebih berasa */}
-          <div style={{position:'absolute',left:70+active.indent*44,top:(activeIdx+1)*LH+58,
+          <div style={{position:'absolute',left:70+active.indent*44,top:((activeIdx-winStart)+1)*LH+58,
             fontSize:FS,fontWeight:600,whiteSpace:'pre',color:'rgba(226,232,240,0.7)',
             transform:'scaleY(-1)',transformOrigin:'top',filter:'blur(2.5px)',opacity:0.52,
             height:58,overflow:'hidden',textShadow:`0 0 34px ${accent}88`,
             WebkitMaskImage:'linear-gradient(to top, rgba(0,0,0,0.9), transparent)',
             maskImage:'linear-gradient(to top, rgba(0,0,0,0.9), transparent)'}}>{activeText}</div>
-          <div style={{position:'absolute',left:-160,right:-420,top:(activeIdx+1)*LH+52,height:3,
+          <div style={{position:'absolute',left:-160,right:-420,top:((activeIdx-winStart)+1)*LH+52,height:3,
             background:`linear-gradient(90deg, transparent, ${accent}, transparent)`,
             boxShadow:`0 0 26px ${accent}, 0 0 70px ${accent}88`,opacity:0.5+0.4*jjHit,
             transform:'translateZ(-40px)',pointerEvents:'none'}}/>
           {gagAlt&&gagStyle!==2&&(
-            <div style={{position:'absolute',left:Math.min(1240,Math.max(60,cursorX-190)),top:(activeIdx+1)*LH+88,
+            <div style={{position:'absolute',left:Math.min(1240,Math.max(60,cursorX-190)),top:((activeIdx-winStart)+1)*LH+88,
               background:'rgba(10,16,30,0.95)',border:`2px solid ${accent}`,borderRadius:14,
               padding:'13px 22px',fontSize:35,lineHeight:1.45,
               boxShadow:`0 24px 60px rgba(0,0,0,0.85), 0 0 ${44+40*beatPulse}px ${accent}88`,
