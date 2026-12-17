@@ -9,6 +9,7 @@ import {Mahakarya2Sunset18s} from './Mahakarya2';
 import {MitsugoSunset18s} from './Mitsugo';
 import {MitsugoBagindas60s} from './Bagindas';
 import {KeduaFull} from './KeduaFull';
+import {BuildABitch} from './BuildABitch';
 
 export const RemotionRoot: React.FC = () => (
   <>
