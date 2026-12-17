@@ -88,8 +88,8 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition id="BuildABitchFull60" component={BuildABitch} durationInFrames={7266} fps={60} width={1080} height={1920} />
-    <Composition id="StecuPreview30" component={Stecu} durationInFrames={1148} fps={30} width={1080} height={1920} />
-    <Composition id="StecuFull60" component={Stecu} durationInFrames={2296} fps={60} width={1080} height={1920} />
+    <Composition id="StecuPreview30" component={Stecu} durationInFrames={1690} fps={30} width={1080} height={1920} />
+    <Composition id="StecuFull60" component={Stecu} durationInFrames={3380} fps={60} width={1080} height={1920} />
       <Composition id="BoomClapPreview30" component={BoomClap} durationInFrames={975} fps={30} width={1080} height={1920} />
     <Composition id="BoomClapFull60" component={BoomClap} durationInFrames={1950} fps={60} width={1080} height={1920} />
   </>
