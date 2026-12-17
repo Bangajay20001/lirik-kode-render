@@ -10,6 +10,7 @@ import {MitsugoSunset18s} from './Mitsugo';
 import {MitsugoBagindas60s} from './Bagindas';
 import {KeduaFull} from './KeduaFull';
 import {BuildABitch} from './BuildABitch';
+import {Stecu} from './Stecu';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -86,5 +87,6 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition id="BuildABitchFull60" component={BuildABitch} durationInFrames={7266} fps={60} width={1080} height={1920} />
+    <Composition id="StecuPreview30" component={Stecu} durationInFrames={1148} fps={30} width={1080} height={1920} />
   </>
 );
