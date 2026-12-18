@@ -13,6 +13,7 @@ import {BuildABitch} from './BuildABitch';
 import {Stecu} from './Stecu';
 import {BoomClap} from './BoomClap';
 import {Tersimpan} from './Tersimpan';
+import {AstagaFull} from './AstagaFull';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -95,5 +96,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BoomClapFull60" component={BoomClap} durationInFrames={1950} fps={60} width={1080} height={1920} />
     <Composition id="TersimpanPreview30" component={Tersimpan} durationInFrames={1980} fps={30} width={1080} height={1920} />
     <Composition id="TersimpanFull60" component={Tersimpan} durationInFrames={3960} fps={60} width={1080} height={1920} />
+    <Composition id="AstagaFullPreview30" component={AstagaFull} durationInFrames={4494} fps={30} width={1080} height={1920} />
+    <Composition id="AstagaFull60" component={AstagaFull} durationInFrames={8987} fps={60} width={1080} height={1920} />
   </>
 );
