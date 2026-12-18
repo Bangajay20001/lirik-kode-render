@@ -14,6 +14,7 @@ import {Stecu} from './Stecu';
 import {BoomClap} from './BoomClap';
 import {Tersimpan} from './Tersimpan';
 import {AstagaFull} from './AstagaFull';
+import {Susis} from './Susis';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -98,5 +99,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TersimpanFull60" component={Tersimpan} durationInFrames={3960} fps={60} width={1080} height={1920} />
     <Composition id="AstagaFullPreview30" component={AstagaFull} durationInFrames={4494} fps={30} width={1080} height={1920} />
     <Composition id="AstagaFull60" component={AstagaFull} durationInFrames={8987} fps={60} width={1080} height={1920} />
+    <Composition id="SusisPreview30" component={Susis} durationInFrames={8763} fps={30} width={1080} height={1920} />
+    <Composition id="Susis60" component={Susis} durationInFrames={17525} fps={60} width={1080} height={1920} />
   </>
 );
